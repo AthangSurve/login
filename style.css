@@ -1,0 +1,587 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 0 10px;
+  overflow: hidden;
+  background: #0a0a0f;
+}
+
+/* ============================================
+   PARALLAX BACKGROUND LAYERS
+   ============================================ */
+.parallax-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.parallax-layer {
+  position: absolute;
+  top: -5%;
+  left: -5%;
+  width: 110%;
+  height: 110%;
+  transition: transform 0.1s ease-out;
+}
+
+.parallax-bg {
+  background: url("colorful-wallpaper-background-multicolored-generative-ai.png"),
+              linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  background-position: center;
+  background-size: cover;
+  filter: brightness(0.7) saturate(1.2);
+}
+
+.parallax-overlay {
+  background: radial-gradient(ellipse at 30% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 80%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
+              radial-gradient(ellipse at 50% 50%, rgba(14, 165, 233, 0.1) 0%, transparent 60%);
+}
+
+/* ============================================
+   FLOATING SHAPES
+   ============================================ */
+.floating-shapes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.5;
+  animation: float 20s infinite ease-in-out;
+  transition: transform 0.1s ease-out;
+}
+
+.shape-1 {
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  top: -10%;
+  left: -5%;
+  animation-delay: 0s;
+}
+
+.shape-2 {
+  width: 300px;
+  height: 300px;
+  background: linear-gradient(135deg, #ec4899, #f472b6);
+  top: 60%;
+  right: -5%;
+  animation-delay: -5s;
+}
+
+.shape-3 {
+  width: 250px;
+  height: 250px;
+  background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+  bottom: -10%;
+  left: 20%;
+  animation-delay: -10s;
+}
+
+.shape-4 {
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(135deg, #10b981, #34d399);
+  top: 20%;
+  right: 20%;
+  animation-delay: -15s;
+}
+
+.shape-5 {
+  width: 150px;
+  height: 150px;
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  bottom: 30%;
+  left: -5%;
+  animation-delay: -7s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-30px) rotate(5deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg);
+  }
+  75% {
+    transform: translateY(30px) rotate(-5deg);
+  }
+}
+
+/* ============================================
+   LIGHT RAYS
+   ============================================ */
+.light-rays {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ray {
+  position: absolute;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+  transform-origin: top center;
+}
+
+.ray-1 {
+  width: 200px;
+  height: 150%;
+  top: -25%;
+  left: 10%;
+  transform: rotate(25deg);
+  animation: ray-move 15s infinite ease-in-out;
+}
+
+.ray-2 {
+  width: 150px;
+  height: 150%;
+  top: -25%;
+  left: 50%;
+  transform: rotate(-15deg);
+  animation: ray-move 20s infinite ease-in-out reverse;
+}
+
+.ray-3 {
+  width: 180px;
+  height: 150%;
+  top: -25%;
+  right: 10%;
+  transform: rotate(10deg);
+  animation: ray-move 18s infinite ease-in-out;
+  animation-delay: -5s;
+}
+
+@keyframes ray-move {
+  0%, 100% {
+    opacity: 0.3;
+    transform: rotate(25deg) translateX(0);
+  }
+  50% {
+    opacity: 0.6;
+    transform: rotate(25deg) translateX(50px);
+  }
+}
+
+/* ============================================
+   GLASSMORPHISM CONTAINER
+   ============================================ */
+.container {
+  position: relative;
+  width: 420px;
+  border-radius: 24px;
+  padding: 40px 35px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+  animation: container-entrance 0.8s ease-out;
+  z-index: 1;
+}
+
+.container:hover {
+  box-shadow:
+    0 30px 60px -15px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 0 80px -20px rgba(99, 102, 241, 0.3);
+}
+
+@keyframes container-entrance {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Glow effect behind container */
+.glow-effect {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, rgba(99, 102, 241, 0.2) 0%, transparent 70%);
+  filter: blur(40px);
+  z-index: -1;
+  animation: glow-pulse 4s infinite ease-in-out;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* ============================================
+   FORM ELEMENTS
+   ============================================ */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  animation: text-reveal 0.6s ease-out 0.2s both;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  margin-bottom: 30px;
+  animation: text-reveal 0.6s ease-out 0.3s both;
+}
+
+@keyframes text-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   INPUT FIELDS
+   ============================================ */
+.input-field {
+  position: relative;
+  margin: 20px 0;
+  animation: field-reveal 0.6s ease-out both;
+}
+
+.input-field:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.input-field:nth-child(4) {
+  animation-delay: 0.5s;
+}
+
+@keyframes field-reveal {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.input-field label {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 15px;
+  pointer-events: none;
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: transparent;
+  padding: 0 5px;
+}
+
+.input-field input {
+  width: 100%;
+  height: 55px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  outline: none;
+  font-size: 15px;
+  color: #fff;
+  padding: 0 20px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input-field input:focus,
+.input-field input:valid {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(99, 102, 241, 0.5);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.input-field input:focus~label,
+.input-field input:valid~label {
+  font-size: 0.75rem;
+  top: 0;
+  transform: translateY(-50%);
+  color: #a5b4fc;
+  background: linear-gradient(180deg, transparent 50%, rgba(15, 15, 25, 0.9) 50%);
+}
+
+.input-highlight {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.input-field.focused .input-highlight,
+.input-field input:focus~.input-highlight {
+  width: 100%;
+}
+
+/* ============================================
+   CHECKBOX & REMEMBER ME
+   ============================================ */
+.forget {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 25px 0 30px 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  animation: field-reveal 0.6s ease-out 0.6s both;
+}
+
+.forget label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+#Save-login {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.custom-checkbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  margin-right: 10px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.custom-checkbox::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -60%) rotate(45deg) scale(0);
+  transition: all 0.2s ease;
+}
+
+#Save-login:checked + .custom-checkbox {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border-color: transparent;
+}
+
+#Save-login:checked + .custom-checkbox::after {
+  transform: translate(-50%, -60%) rotate(45deg) scale(1);
+}
+
+.forget label p {
+  margin: 0;
+}
+
+/* ============================================
+   LINKS
+   ============================================ */
+.container a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.container a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #6366f1, #ec4899);
+  transition: width 0.3s ease;
+}
+
+.container a:hover {
+  color: #fff;
+}
+
+.container a:hover::after {
+  width: 100%;
+}
+
+/* ============================================
+   BUTTON
+   ============================================ */
+button {
+  position: relative;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  padding: 16px 24px;
+  cursor: pointer;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  animation: field-reveal 0.6s ease-out 0.7s both;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+button span {
+  position: relative;
+  z-index: 1;
+}
+
+button .btn-glow {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 40px -10px rgba(99, 102, 241, 0.5),
+    0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+button:hover .btn-glow {
+  left: 100%;
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* ============================================
+   CREATE ACCOUNT
+   ============================================ */
+.Create-account {
+  text-align: center;
+  margin-top: 25px;
+  color: rgba(255, 255, 255, 0.6);
+  animation: field-reveal 0.6s ease-out 0.8s both;
+}
+
+.Create-account a {
+  color: #a5b4fc;
+  font-weight: 500;
+}
+
+.Create-account a:hover {
+  color: #c4b5fd;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 480px) {
+  .container {
+    width: 100%;
+    max-width: 380px;
+    padding: 30px 25px;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  .shape {
+    opacity: 0.3;
+  }
+
+  .ray {
+    display: none;
+  }
+}
+
+/* ============================================
+   REDUCED MOTION PREFERENCE
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .parallax-layer,
+  .shape,
+  .container {
+    transition: none !important;
+  }
+}

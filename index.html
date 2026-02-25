@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Portfolio - Fixed</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: #333; overflow-x: hidden; }
+        /* Navbar */
+        .navbar { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); z-index: 1000; padding: 1rem 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; }
+        .logo { font-size: 1.8rem; font-weight: 700; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-menu { display: flex; list-style: none; gap: 2rem; }
+        .nav-link { color: #333; text-decoration: none; font-weight: 500; position: relative; transition: color 0.3s; }
+        .nav-link::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: linear-gradient(135deg, #667eea, #764ba2); transition: width 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+        .nav-link:hover { color: #667eea; }
+        .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
+        .hamburger span { width: 25px; height: 3px; background: #333; transition: 0.3s; border-radius: 3px; }
+
+        /* Hero */
+        .hero { height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; text-align: center; color: white; }
+        .hero-content h1 { font-size: 4rem; font-weight: 700; margin-bottom: 1rem; }
+        .hero-content .typing { font-size: 2rem; font-weight: 400; margin: 1rem 0; color: #fff; }
+        .hero-content p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 2rem; }
+        .cta { display: inline-block; padding: 1rem 2.5rem; background: rgba(255,255,255,0.2); color: white; text-decoration: none; border-radius: 50px; font-weight: 600; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s; }
+        .cta:hover { background: rgba(255,255,255,0.3); transform: translateY(-5px); }
+
+        /* Sections */
+        section { padding: 5rem 0; max-width: 1200px; margin: 0 auto; padding-left: 2rem; padding-right: 2rem; }
+        .section-title { font-size: 3rem; text-align: center; margin-bottom: 3rem; font-weight: 600; position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; width: 100px; height: 4px; background: linear-gradient(135deg, #667eea, #764ba2); transform: translateX(-50%); border-radius: 2px; }
+
+        /* About */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-img { border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); width: 100%; height: 400px; object-fit: cover; }
+        .about-text h3 { font-size: 2rem; margin-bottom: 1rem; color: #667eea; }
+
+        /* Services - NO ANIMATIONS */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .service-card { 
+            background: #f8f9fa; 
+            padding: 2.5rem; 
+            border-radius: 15px; 
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .service-icon { 
+            font-size: 3rem; 
+            color: #667eea; 
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Skills */
+        .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        .skill-bar { margin-bottom: 2rem; }
+        .skill-name { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 500; }
+        .skill-progress { height: 10px; background: #e0e0e0; border-radius: 5px; overflow: hidden; }
+        .skill-fill { height: 100%; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 5px; width: 0%; transition: width 2s ease-in-out; }
+
+        /* Portfolio */
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .portfolio-item { position: relative; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .portfolio-item img { width: 100%; height: 250px; object-fit: cover; }
+        .portfolio-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(102,126,234,0.95); display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; opacity: 0; transition: opacity 0.3s; }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+        .portfolio-item:hover img { transform: scale(1.1); }
+
+        /* Contact */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+        .contact-info i { font-size: 2rem; color: #667eea; margin-bottom: 1rem; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 1rem; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; }
+        .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: #667eea; }
+
+        /* Footer */
+        footer { background: #1a1a1a; color: white; text-align: center; padding: 2rem; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-menu { 
+                position: fixed; top: 100%; left: 0; width: 100%; height: 0; 
+                background: white; flex-direction: column; overflow: hidden; 
+                transition: 0.3s; box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            }
+            .nav-menu.active { height: calc(100vh - 100px); padding: 2rem 0; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .about-grid, .skills-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Portfolio</a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Hi, I'm Jordan Fernandes</h1>
+            <div class="typing">Machine Learning Engineer | Data Scientist</div>
+            <p>I clean messy datasets from SQL databases, build ML models with Python/Pandas/Scikit-learn, create Tableau/Power BI dashboards, optimize queries for performance, deploy models via Flask APIs, and perform A/B testing analysis that drives business decisions and revenue growth.</p>
+            <a href="#contact" class="cta">Get In Touch</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+            <div>
+                <img src="C:\Users\Jordan Fernandes\Work\WhatsApp Image 2026-02-16 at 10.43.32 PM.jpeg" alt="Profile" class="about-img">
+            </div>
+            <div class="about-text">
+                <h3>Machine Learning Engineer</h3>
+                <p>Researcher in Machine Learning, I specialize in building predictive models and data pipelines using Python, Scikit-learn, and TensorFlow. Passionate about turning raw data into actionable business insights and deploying ML solutions that drive real impact.</p>
+                <a href="#" class="cta">Download CV</a>
+            </div>
+        </div>
+    </section>
+
+   <section id="services" class="services">
+    <h2 class="section-title">Data Science Services</h2>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+            <h3>Machine Learning Models</h3>
+            <p>Build predictive models using Python, Scikit-learn, TensorFlow for classification, regression, and forecasting.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-database"></i></div>
+            <h3>Data Analysis & ETL</h3>
+            <p>Clean messy datasets, SQL queries, Pandas processing, and build scalable data pipelines.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-chart-bar"></i></div>
+            <h3>Business Intelligence</h3>
+            <p>Create interactive Tableau/Power BI dashboards that turn data into actionable business insights.</p>
+        </div>
+    </div>
+</section>
+
+    <section id="skills" class="skills">
+    <h2 class="section-title">Data Science Skills</h2>
+    <div class="skills-grid">
+        <div>
+            <h3>Programming & ML</h3>
+            <div class="skill-bar">
+                <div class="skill-name"><span>Python</span><span>95%</span></div>
+                <div class="skill-progress"><div class="skill-fill" data-width="95"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-name"><span>SQL</span><span>90%</span></div>
+                <div class="skill-progress"><div class="skill-fill" data-width="90"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-name"><span>Scikit-learn</span><span>85%</span></div>
+                <div class="skill-progress"><div class="skill-fill" data-width="85"></div></div>
+            </div>
+        </div>
+        <div>
+            <h3>Tools & Visualization</h3>
+            <div class="skill-bar">
+                <div class="skill-name"><span>Pandas</span><span>92%</span></div>
+                <div class="skill-progress"><div class="skill-fill" data-width="92"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-name"><span>Tableau</span><span>88%</span></div>
+                <div class="skill-progress"><div class="skill-fill" data-width="88"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-name"><span>AWS</span><span>80%</span></div>
+                <div class="skill-progress"><div class="skill-fill" data-width="80"></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section id="portfolio" class="portfolio">
+        <h2 class="section-title">Portfolio</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=250&fit=crop" alt="Project 1">
+                <div class="portfolio-overlay">
+                    <h3>E-Commerce Site</h3>
+                    <p>Full-stack shopping platform</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=250&fit=crop" alt="Project 2">
+                <div class="portfolio-overlay">
+                    <h3>Task Manager</h3>
+                    <p>React-based productivity app</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=250&fit=crop" alt="Project 3">
+                <div class="portfolio-overlay">
+                    <h3>Weather App</h3>
+                    <p>Real-time weather dashboard</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 class="section-title">Contact Me</h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Let's Talk</h3>
+                <p><i class="fas fa-envelope"></i> jordan.fernandes2004@gmail.com</p>
+                <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fas fa-map-marker-alt"></i> Vasai, Maharashtra, India</p>
+            </div>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <input type="text" placeholder="Subject" required>
+                <textarea rows="5" placeholder="Your Message" required></textarea>
+                <button type="submit" class="cta">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Jordan Fernandes. Made with ❤️ for the web.</p>
+    </footer>
+
+    <script>
+        // Hamburger menu
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Skill bars animation on scroll
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const fills = entry.target.querySelectorAll('.skill-fill');
+                    fills.forEach(fill => {
+                        fill.style.width = fill.dataset.width + '%';
+                    });
+                }
+            });
+        });
+        document.querySelectorAll('.skills').forEach(section => observer.observe(section));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Form demo
+        document.querySelector('.contact-form').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('Thanks for your message!');
+        });
+    </script>
+</body>
+</html>
+
+
+c
+
+{
+  "name": "My Portfolio",
+  "short_name": "Portfolio",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FFE902",
+  "theme_color": "#FFE902",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "image72.png",
+      "type": "image/png",
+      "sizes": "72x72"
+    },
+    {
+      "src": "image144.png",
+      "type": "image/png",
+      "sizes": "144x144",
+      "purpose": "any"
+    }
+  ]
+}
